@@ -1,0 +1,30 @@
+{
+  "students": [
+    {
+      "id": "1",
+      "name": "Nishant",
+      "email": "nishant@gmail.com"
+    },
+    {
+      "id": "2",
+      "name": "Rajveer",
+      "email": "rajveer@gmail.com"
+    },
+    {
+      "id": "3",
+      "name": "Sameer",
+      "email": "sameer@gmail.com"
+    },
+    {
+      "id": "4",
+      "name": "Nilesh",
+      "email": "nilesh@gmail.com"
+    },
+    {
+      "id": "5",
+      "name": "Mayur",
+      "email": "mayur@gmail.com"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
