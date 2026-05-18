@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function AddNewData(){
 
     const [studentId,setstudentId]=useState("");
     const [name,setName]=useState("");
     const [email,setEmail]=useState("");
+    const navigate = useNavigate();
 
     const AddStudent = async (e) => {
 
@@ -31,8 +33,15 @@ function AddNewData(){
         response = await response.json();
 
         if(response){
-            alert("New Students Added...");
-        }
+
+    alert("New Students Added...");
+
+    setstudentId("");
+    setName("");
+    setEmail("");
+
+    navigate("/");
+}
     };
 
     return(
@@ -48,32 +57,35 @@ function AddNewData(){
                 >
 
                     <input
-                        type="text"
-                        className="form-control"
-                        placeholder="Type Your Student_Id"
-                        style={{width:"300px"}}
-                        onChange={(event)=>setstudentId(event.target.value)}
-                    />
+    type="text"
+    value={studentId}
+    className="form-control"
+    placeholder="Type Your Student_Id"
+    style={{width:"300px"}}
+    onChange={(event)=>setstudentId(event.target.value)}
+/>
 
                     <br />
 
                     <input
-                        type="text"
-                        className="form-control"
-                        placeholder="Type Your Name"
-                        style={{width:"300px"}}
-                        onChange={(event)=>setName(event.target.value)}
-                    />
+    type="text"
+    value={name}
+    className="form-control"
+    placeholder="Type Your Name"
+    style={{width:"300px"}}
+    onChange={(event)=>setName(event.target.value)}
+/>
 
                     <br />
 
                     <input
-                        type="text"
-                        className="form-control"
-                        placeholder="Type Your Email"
-                        style={{width:"300px"}}
-                        onChange={(event)=>setEmail(event.target.value)}
-                    />
+    type="text"
+    value={email}
+    className="form-control"
+    placeholder="Type Your Email"
+    style={{width:"300px"}}
+    onChange={(event)=>setEmail(event.target.value)}
+/>
 
                     <br />
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router-dom";
 function EditData(){
     const [id,setStudentId]=useState("");
     const [name,setName]=useState("");
@@ -26,13 +26,22 @@ function EditData(){
     const updateData=async(event)=>{
         event.preventDefault();
         let response=await fetch(url,{
-            method:"PUT",
-            body:JSON.stringify({id, name, email})
-        });
+    method:"PUT",
+
+    headers:{
+        "Content-Type":"application/json"
+    },
+
+    body:JSON.stringify({
+        id,
+        name,
+        email
+    })
+});
         response=await response.json();
         if(response){
             alert("Data Updated Successfully...");
-            navigate("/");
+            window.location.href="/";
         }
     }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Routes, Route, Link } from 'react-router'
+import { Routes, Route, Link } from 'react-router-dom'
 import DisplayData from './DisplayData'
 import AddNewData from './AddNewData'
 import EditData from './EditData'
